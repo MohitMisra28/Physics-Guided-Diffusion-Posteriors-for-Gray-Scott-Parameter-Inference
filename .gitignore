@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# generated data, checkpoints and run outputs (regenerate with the scripts)
+gs_output*/
+audit_out*/
+models/*.pt
+models/**/*.pt
+models/ddpm/
+results/**/*.npz
+results/*.log
+results/shift/
+results/ddpm_eval/
+supplement/
+supplement.zip
+_test_tmp/
+*.log

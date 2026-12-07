@@ -1,0 +1,249 @@
+{
+  "version": "gs-dataset-v1.2-polished",
+  "parent_summary": {
+    "version": "gs-dataset-v1.1",
+    "master_seed": 20240607,
+    "n_samples": 12000,
+    "n_target": 12000,
+    "n_simulated_final": 25787,
+    "n_accepted": 12000,
+    "n_rejected": 13787,
+    "rejected_by_reason": {
+      "extinct": 1801,
+      "pattern_nonconverged(rejected)": 11767,
+      "uniform": 219
+    },
+    "n_pilot_simulations": 1024,
+    "F": {
+      "min": 0.020704063002041567,
+      "max": 0.034999368129429095,
+      "mean": 0.030082563132790185,
+      "std": 0.0030535908401752607
+    },
+    "k": {
+      "min": 0.04952794958731989,
+      "max": 0.06499952332303444,
+      "mean": 0.059371305900701124,
+      "std": 0.003473758628659352
+    },
+    "by_morphology": {
+      "spots": 703,
+      "spot_array": 3797,
+      "stripes": 1295,
+      "labyrinth": 2541,
+      "maze": 929,
+      "mixed": 638,
+      "holes": 1773,
+      "other": 324
+    },
+    "n_uniform": 0,
+    "n_extinct": 0,
+    "n_converged": 12000,
+    "n_nonconverged": 0,
+    "residual": {
+      "max": 0.0009999775793403387,
+      "median": 0.0008133138762786984,
+      "threshold": 0.001
+    },
+    "steps_mean": 10574.583333333334,
+    "steps_median": 8250.0,
+    "by_split": {
+      "train": 7832,
+      "val": 1868,
+      "test_interp": 947,
+      "test_ood": 781,
+      "buffer_excluded": 572
+    },
+    "morphology_by_split": {
+      "train": {
+        "spots": 522,
+        "spot_array": 2387,
+        "stripes": 766,
+        "labyrinth": 1796,
+        "maze": 557,
+        "mixed": 382,
+        "holes": 1120,
+        "other": 302
+      },
+      "val": {
+        "spots": 21,
+        "spot_array": 367,
+        "stripes": 244,
+        "labyrinth": 488,
+        "maze": 259,
+        "mixed": 153,
+        "holes": 322,
+        "other": 14
+      },
+      "test_interp": {
+        "spots": 53,
+        "spot_array": 290,
+        "stripes": 132,
+        "labyrinth": 251,
+        "maze": 112,
+        "mixed": 102,
+        "other": 7
+      },
+      "test_ood": {
+        "spots": 74,
+        "spot_array": 477,
+        "stripes": 96,
+        "holes": 134
+      }
+    },
+    "by_stream": {
+      "coverage": 6072,
+      "balanced": 5928
+    },
+    "explored_box": {
+      "F": [
+        0.02,
+        0.035
+      ],
+      "k": [
+        0.045,
+        0.065
+      ]
+    },
+    "solver": {
+      "N": 64,
+      "Du": 0.16,
+      "Dv": 0.08,
+      "dt": 1.0,
+      "dx": 1.0
+    },
+    "init": {
+      "n_seeds": [
+        4,
+        12
+      ],
+      "seed_size": [
+        4,
+        8
+      ],
+      "u_seed": 0.5,
+      "v_seed": 0.25,
+      "noise": 0.02
+    },
+    "convergence": {
+      "max_steps": 40000,
+      "min_steps": 2000,
+      "check_every": 250,
+      "tol": 0.001,
+      "patience": 3,
+      "criterion": "residual",
+      "extinct_tol": 1e-05,
+      "eps": 1e-12
+    },
+    "sampling": {
+      "n_samples": 12000,
+      "coverage_frac": 0.5,
+      "alpha": 0.5,
+      "max_boost": 6.0,
+      "transition_boost": 2.0,
+      "halo_weight": 0.5,
+      "round_size_frac": 0.25,
+      "max_rounds": 60
+    },
+    "split_cfg": {
+      "frac_val": 0.15,
+      "frac_test_interp": 0.075,
+      "frac_test_ood": 0.075,
+      "fine_grid": 24,
+      "ood_grid": 8,
+      "ood_buffer": 0.15
+    },
+    "runtime_s": 24686.89344215393,
+    "warnings": [
+      "572 samples are 'buffer' (split=-1): excluded from train/val/test to avoid leakage around OOD blocks"
+    ],
+    "limitations": [
+      "Covers only the explored (F,k) box and its pattern-forming cells; Du=0.16, Dv=0.08, N=64, periodic BC are fixed.",
+      "Morphology labels are heuristic metadata (ambiguous near transitions; 'labyrinth' vs 'maze' is a connectivity heuristic).",
+      "Pilot uses few seeds per cell, so region boundaries are approximate; some samples near boundaries are rejected (counted).",
+      "Only samples that converged AND pass the stationarity residual test are kept; persistently dynamic regimes are therefore excluded by design.",
+      "A low residual at the stopping time does not exclude very slow transients (e.g. late extinction); a 150k-step continuation check on validation fields found none.",
+      "Sampling is deliberately NOT the natural area measure of parameter space: half is area-proportional, half is morphology-balanced.",
+      "Initial conditions are seeded square perturbations + noise; other IC families are not represented."
+    ]
+  },
+  "polish": {
+    "settings": {
+      "window": 10000,
+      "patience": 2,
+      "tol_change": 0.001,
+      "tol_res": 1e-06,
+      "max_steps": 300000,
+      "extinct_tol": 1e-05,
+      "batch": 4000
+    },
+    "source": "gs_output_v11_resid/gs_dataset.npz",
+    "source_md5": "028faf94061faf9b201c2020690b4049",
+    "n_source": 12000,
+    "n_kept": 6258,
+    "outcome": {
+      "steady": 6258,
+      "extinct": 181,
+      "nonfinite": 0,
+      "not_settled": 5561,
+      "failed_generator_qc_after_settling": 0
+    },
+    "extra_steps_median": 60000.0,
+    "extra_steps_max": 300000,
+    "label_changes": {
+      "spots->spot_array": 185,
+      "spot_array->spots": 1,
+      "spot_array->mixed": 2,
+      "stripes->spot_array": 1,
+      "stripes->labyrinth": 18,
+      "stripes->mixed": 1,
+      "labyrinth->stripes": 119,
+      "labyrinth->maze": 20,
+      "labyrinth->holes": 18,
+      "maze->spot_array": 1,
+      "maze->stripes": 28,
+      "maze->mixed": 2,
+      "mixed->spot_array": 52,
+      "mixed->stripes": 2,
+      "holes->stripes": 1,
+      "other->spots": 60,
+      "other->spot_array": 2
+    },
+    "script_md5": "3d859ddabd723d2c7534fed09f5928be"
+  },
+  "n_samples": 6258,
+  "n_target": 12000,
+  "n_simulated_final": 25787,
+  "n_pilot_simulations": 1024,
+  "n_rejected": 19529,
+  "rejected_by_reason": {
+    "extinct": 1801,
+    "pattern_nonconverged(rejected)": 11767,
+    "uniform": 219,
+    "polish_extinct": 181,
+    "polish_not_settled": 5561
+  },
+  "by_morphology": {
+    "spots": 477,
+    "spot_array": 3229,
+    "stripes": 844,
+    "labyrinth": 110,
+    "maze": 25,
+    "mixed": 14,
+    "holes": 1321,
+    "other": 238
+  },
+  "by_split": {
+    "train": 4038,
+    "val": 706,
+    "test_interp": 367,
+    "test_ood": 692,
+    "buffer_excluded": 455
+  },
+  "n_nonconverged": 0,
+  "residual": {
+    "max": 3.10323517696545e-06,
+    "median": 5.622319589189661e-07,
+    "threshold": 0.001
+  }
+}
